@@ -14,7 +14,7 @@
             color: #333;
             padding: 10px;
         }
-      .calendar-box {
+     .calendar-box {
             background: white;
             padding: 25px;
             border-radius: 20px;
@@ -24,7 +24,7 @@
             border: 4px solid #ff9933;
             margin: 20px auto;
         }
-      .bihar-board {
+     .bihar-board {
             background: linear-gradient(90deg, #ff9933, #fff, #138808);
             padding: 6px 15px;
             border-radius: 50px;
@@ -38,28 +38,28 @@
             margin-bottom: 20px;
         }
         h1 { color: #ff5500; font-size: 1.8rem; margin-bottom: 5px; }
-      .sub-title { font-size: 1rem; color: #666; margin-bottom: 20px; font-weight: bold; }
-      .date-display { font-size: 1.2rem; background: #fff5e6; padding: 10px; border-radius: 10px; border: 1px dashed #ff9933; margin-bottom: 20px; font-weight: bold; }
-      .panchang-card,.rashifal-card,.tyohar-card {
+     .sub-title { font-size: 1rem; color: #666; margin-bottom: 20px; font-weight: bold; }
+     .date-display { font-size: 1.2rem; background: #fff5e6; padding: 10px; border-radius: 10px; border: 1px dashed #ff9933; margin-bottom: 20px; font-weight: bold; }
+     .panchang-card,.rashifal-card,.tyohar-card {
             padding: 20px;
             border-radius: 15px;
             margin-bottom: 20px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             text-align: left;
         }
-      .panchang-card { background: linear-gradient(to bottom, #fffa00, #ffcc00); }
-      .rashifal-card { background: linear-gradient(to bottom, #ffe0f0, #ffcce6); border-left: 5px solid #e91e63; }
-      .tyohar-card { background: linear-gradient(to bottom, #e0f7fa, #b2ebf2); border-left: 5px solid #00bcd4; max-height: 400px; overflow-y: auto; }
-      .card-title { font-size: 1.3rem; font-weight: bold; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-      .tithi-title { font-size: 1.4rem; font-weight: bold; color: #b33c00; }
-      .tithi-number { font-size: 1.2rem; font-weight: bold; color: #cc0000; background: rgba(255,255,255,0.6); padding: 5px 15px; border-radius: 20px; display: inline-block; margin: 10px 0; }
-      .rashi-select { width: 100%; padding: 10px; font-size: 1rem; border-radius: 8px; border: 2px solid #e91e63; margin-bottom: 10px; font-weight: bold; }
-      .rashifal-text { font-size: 1rem; line-height: 1.7; color: #333; }
-      .grah { color: #d50000; font-weight: bold; }
-      .upay { color: #006400; font-weight: bold; }
-      .tyohar-item { padding: 8px; border-bottom: 1px dashed #ccc; }
-      .tyohar-date { color: #ff5500; font-weight: bold; }
-      .search-box { margin-top: 15px; background: #f9f9f9; padding: 15px; border-radius: 10px; border: 1px solid #ddd; }
+     .panchang-card { background: linear-gradient(to bottom, #fffa00, #ffcc00); }
+     .rashifal-card { background: linear-gradient(to bottom, #ffe0f0, #ffcce6); border-left: 5px solid #e91e63; }
+     .tyohar-card { background: linear-gradient(to bottom, #e0f7fa, #b2ebf2); border-left: 5px solid #00bcd4; max-height: 400px; overflow-y: auto; }
+     .card-title { font-size: 1.3rem; font-weight: bold; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+     .tithi-title { font-size: 1.4rem; font-weight: bold; color: #b33c00; }
+     .tithi-number { font-size: 1.2rem; font-weight: bold; color: #cc0000; background: rgba(255,255,255,0.6); padding: 5px 15px; border-radius: 20px; display: inline-block; margin: 10px 0; }
+     .rashi-select { width: 100%; padding: 10px; font-size: 1rem; border-radius: 8px; border: 2px solid #e91e63; margin-bottom: 10px; font-weight: bold; }
+     .rashifal-text { font-size: 1rem; line-height: 1.7; color: #333; }
+     .grah { color: #d50000; font-weight: bold; }
+     .upay { color: #006400; font-weight: bold; }
+     .tyohar-item { padding: 8px; border-bottom: 1px dashed #ccc; }
+     .tyohar-date { color: #ff5500; font-weight: bold; }
+     .search-box { margin-top: 15px; background: #f9f9f9; padding: 15px; border-radius: 10px; border: 1px solid #ddd; }
         input[type="date"] { padding: 10px; font-size: 1rem; border-radius: 5px; border: 1px solid #ccc; width: 80%; margin-bottom: 10px; }
         button { padding: 10px 20px; background-color: #ff5500; color: white; border: none; border-radius: 5px; font-size: 1rem; font-weight: bold; cursor: pointer; }
     </style>
@@ -77,7 +77,7 @@
             <div id="hindi-saal"></div>
         </div>
         <div class="rashifal-card">
-            <div class="card-title">♈ ग्रह गोचर + उपाय राशिफल</div>
+            <div class="card-title">♈ ग्रह गोचर + उपाय राशिफल 🔊</div>
             <select class="rashi-select" id="rashi-select" onchange="showRashifal()">
                 <option value="">-- अपनी राशि चुनें --</option>
                 <option value="0">मेष</option><option value="1">वृषभ</option><option value="2">मिथुन</option>
@@ -145,6 +145,16 @@
                 <b>फल:</b> ${data.prabhav}<br><br>
                 <b>उपाय:</b> <span class="upay">${data.upay}</span>
             `;
+
+            // नया कोड - राशिफल बोलने के लिए
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // पहले वाला बंद
+                const speech = new SpeechSynthesisUtterance();
+                speech.text = `${data.rashi} राशि। ग्रह प्रभाव ${data.grah}। फल: ${data.prabhav}। उपाय: ${data.upay}`;
+                speech.lang = 'hi-IN';
+                speech.rate = 0.9; // थोड़ा धीरे
+                window.speechSynthesis.speak(speech);
+            }
         }
         function loadAllTyohar() {
             const listDiv = document.getElementById('tyohar-list');
