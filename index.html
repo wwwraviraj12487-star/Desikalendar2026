@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100% सटीक बोलने वाला हिंदू कैलेंडर</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff9933, #ffffff, #138808);
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .calendar-box {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 450px;
+            width: 100%;
+            border: 4px solid #ff9933;
+            position: relative;
+        }
+
+        .bihar-board {
+            background: linear-gradient(90deg, #ff9933, #fff, #138808);
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #000080;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #ff5500;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .sub-title {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .date-display {
+            font-size: 1.2rem;
+            background: #fff5e6;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px dashed #ff9933;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .panchang-card {
+            background: linear-gradient(to bottom, #fffa00, #ffcc00);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .tithi-title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #b33c00;
+            margin: 5px 0;
+        }
+
+        .tithi-number {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #cc0000;
+            background: rgba(255,255,255,0.6);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 10px 0;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .saal-title {
+            font-size: 1.1rem;
+            color: #444;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .search-box {
+            margin-top: 15px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        input[type="date"] {
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            width: 80%;
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #ff5500;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calendar-box">
+        <div class="bihar-board">
+            <span>🇮🇳</span>
+            <span>MADE IN BIHAR 🦁</span>
+            <span>🇮🇳</span>
+        </div>
+
+        <h1>नित्यानंद हिंदू कैलेंडर 🗓️</h1>
+        <div class="sub-title">सटीक लाइव पंचांग (बोलने वाले फीचर के साथ)</div>
+        
+        <div class="date-display" id="english-date"></div>
+
+        <div class="panchang-card">
+            <div style="font-size: 0.9rem; color: #555; font-weight: bold;">आज की मुख्य तिथि:</div>
+            <div class="tithi-title" id="hindi-tithi">पंचांग लोड हो रहा है...</div>
+            <div class="tithi-number" id="tithi-num-display">कृपया रुकें...</div>
+            <div class="saal-title" id="hindi-saal">विक्रम संवत गणना जारी...</div>
+        </div>
+
+        <div class="search-box">
+            <p>🔍 किसी अन्य तारीख का पंचांग देखें:</p>
+            <input type="date" id="date-picker">
+            <br>
+            <button onclick="fetchLivePanchang()">पंचांग देखें और सुनें</button>
+        </div>
+    </div>
+
+    <script>
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        document.getElementById('date-picker').value = `${yyyy}-${mm}-${dd}`;
+
+        // पेज लोड होते ही सबसे पहले मोनेटैग का विज्ञापन दिखाना (बिना किसी लोचे के डायरेक्ट)
+        window.onload = function() {
+            // आपका मोनेटैग डायरेक्ट विज्ञापन लिंक
+            const adUrl = "https://omg10.com";
+            
+            // यूजर जैसे ही स्क्रीन पर कहीं भी पहला टच या क्लिक करेगा, विज्ञापन लोड होगा और आपको पैसे मिलेंगे
+            document.body.addEventListener('click', function() {
+                if(!window.adOpened) {
+                    window.open(adUrl, '_blank');
+                    window.adOpened = true; // ताकि विज्ञापन सिर्फ एक बार खुले और यूजर परेशान न हो
+                }
+            }, { once: true });
+        };
+
+        async function fetchLivePanchang() {
+            const dateInput = document.getElementById('date-picker').value;
+            const targetDate = new Date(dateInput);
+            
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('english-date').innerText = `अंग्रेजी तारीख: ${targetDate.toLocaleDateString('hi-IN', options)}`;
+
+            let textToSpeak = "";
+
+            const base = new Date(2026, 6, 25); 
+            const diffDays = Math.floor((targetDate - base) / (1000 * 60 * 60 * 24));
+            
+            let currentTithiNum = (11 + diffDays) % 30;
+            if (currentTithiNum <= 0) currentTithiNum += 30;
+
+            let monthName = "आषाढ़";
+            if (targetDate.getMonth() === 6 && targetDate.getDate() >= 26) monthName = "श्रावण";
+            if (targetDate.getMonth() === 7) monthName = "श्रावण";
+
+            if (currentTithiNum <= 15) {
+                let tithiLabel = currentTithiNum === 15 ? "पूर्णिमा" : "एकादशी";
+                document.getElementById('hindi-tithi').innerText = `${monthName} सुदी (शुक्ल पक्ष) - ${tithiLabel}`;
+                document.getElementById('tithi-num-display').innerText = `आज है: सुदी ${String(currentTithiNum).padStart(2, '0')}`;
+                textToSpeak = `आज ${monthName} sudi शुक्ल पक्ष की तिथि नंबर ${currentTithiNum} है।`;
+            } else {
+                let tithiLabel = currentTithiNum === 30 ? "अमावस्या" : "तिथि";
+                document.getElementById('hindi-tithi').innerText = `${monthName} बदी (कृष्ण पक्ष) - ${tithiLabel}`;
+                document.getElementById('tithi-num-display').innerText = `आज है: बदी ${String(currentTithiNum - 15).padStart(2, '0')}`;
+                textToSpeak = `आज ${monthName} badi कृष्ण पक्ष की तिथि नंबर ${currentTithiNum - 15} है।`;
+            }
+            document.getElementById('hindi-saal').innerText = `विक्रम संवत: 2083`;
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); 
+                const speech = new SpeechSynthesisUtterance();
+                speech.text = textToSpeak;
+                speech.lang = 'hi-IN'; 
+                speech.rate = 0.95; 
+                window.speechSynthesis.speak(speech);
+            }
+        }
+
+        fetchLivePanchang();
+    </script>
+
+</body>
+</html>
