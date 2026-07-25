@@ -14,7 +14,7 @@
             color: #333;
             padding: 10px;
         }
-     .calendar-box {
+   .calendar-box {
             background: white;
             padding: 25px;
             border-radius: 20px;
@@ -24,7 +24,7 @@
             border: 4px solid #ff9933;
             margin: 20px auto;
         }
-     .bihar-board {
+   .bihar-board {
             background: linear-gradient(90deg, #ff9933, #fff, #138808);
             padding: 6px 15px;
             border-radius: 50px;
@@ -38,31 +38,31 @@
             margin-bottom: 20px;
         }
         h1 { color: #ff5500; font-size: 1.8rem; margin-bottom: 5px; }
-     .sub-title { font-size: 1rem; color: #666; margin-bottom: 20px; font-weight: bold; }
-     .date-display { font-size: 1.2rem; background: #fff5e6; padding: 10px; border-radius: 10px; border: 1px dashed #ff9933; margin-bottom: 20px; font-weight: bold; }
-     .panchang-card,.rashifal-card,.tyohar-card {
+   .sub-title { font-size: 1rem; color: #666; margin-bottom: 20px; font-weight: bold; }
+   .date-display { font-size: 1.2rem; background: #fff5e6; padding: 10px; border-radius: 10px; border: 1px dashed #ff9933; margin-bottom: 20px; font-weight: bold; }
+   .panchang-card,.rashifal-card,.tyohar-card {
             padding: 20px;
             border-radius: 15px;
             margin-bottom: 20px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             text-align: left;
         }
-     .panchang-card { background: linear-gradient(to bottom, #fffa00, #ffcc00); }
-     .rashifal-card { background: linear-gradient(to bottom, #ffe0f0, #ffcce6); border-left: 5px solid #e91e63; }
-     .tyohar-card { background: linear-gradient(to bottom, #e0f7fa, #b2ebf2); border-left: 5px solid #00bcd4; max-height: 400px; overflow-y: auto; }
-     .card-title { font-size: 1.3rem; font-weight: bold; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-     .tithi-title { font-size: 1.4rem; font-weight: bold; color: #b33c00; }
-     .tithi-number { font-size: 1.2rem; font-weight: bold; color: #cc0000; background: rgba(255,255,255,0.6); padding: 5px 15px; border-radius: 20px; display: inline-block; margin: 10px 0; }
-     .rashi-select { width: 100%; padding: 10px; font-size: 1rem; border-radius: 8px; border: 2px solid #e91e63; margin-bottom: 10px; font-weight: bold; }
-     .rashifal-text { font-size: 1rem; line-height: 1.7; color: #333; }
-     .grah { color: #d50000; font-weight: bold; }
-     .upay { color: #006400; font-weight: bold; }
-     .tyohar-item { padding: 8px; border-bottom: 1px dashed #ccc; }
-     .tyohar-date { color: #ff5500; font-weight: bold; }
-     .search-box { margin-top: 15px; background: #f9f9f9; padding: 15px; border-radius: 10px; border: 1px solid #ddd; }
+   .panchang-card { background: linear-gradient(to bottom, #fffa00, #ffcc00); }
+   .rashifal-card { background: linear-gradient(to bottom, #ffe0f0, #ffcce6); border-left: 5px solid #e91e63; }
+   .tyohar-card { background: linear-gradient(to bottom, #e0f7fa, #b2ebf2); border-left: 5px solid #00bcd4; max-height: 400px; overflow-y: auto; }
+   .card-title { font-size: 1.3rem; font-weight: bold; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+   .tithi-title { font-size: 1.4rem; font-weight: bold; color: #b33c00; }
+   .tithi-number { font-size: 1.2rem; font-weight: bold; color: #cc0000; background: rgba(255,255,255,0.6); padding: 5px 15px; border-radius: 20px; display: inline-block; margin: 10px 0; }
+   .rashi-select { width: 100%; padding: 10px; font-size: 1rem; border-radius: 8px; border: 2px solid #e91e63; margin-bottom: 10px; font-weight: bold; }
+   .rashifal-text { font-size: 1rem; line-height: 1.7; color: #333; }
+   .grah { color: #d50000; font-weight: bold; }
+   .upay { color: #006400; font-weight: bold; }
+   .tyohar-item { padding: 8px; border-bottom: 1px dashed #ccc; }
+   .tyohar-date { color: #ff5500; font-weight: bold; }
+   .search-box { margin-top: 15px; background: #f9f9f9; padding: 15px; border-radius: 10px; border: 1px solid #ddd; }
         input[type="date"] { padding: 10px; font-size: 1rem; border-radius: 5px; border: 1px solid #ccc; width: 80%; margin-bottom: 10px; }
         button { padding: 10px 20px; background-color: #ff5500; color: white; border: none; border-radius: 5px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 10px; }
-     .speak-btn { background: #e91e63; width: 100%; }
+   .speak-btn { background: #e91e63; width: 100%; }
     </style>
 </head>
 <body>
@@ -100,6 +100,8 @@
         </div>
     </div>
     <script>
+        const adUrl = "https://omg10.com/4/11399120"; // तुम्हारा Monetag लिंक
+
         const rashifalData = [
             { rashi: "मेष", grah: "मंगल और शनि", prabhav: "काम में मेहनत ज्यादा, लेकिन सफलता मिलेगी। गुस्से पर काबू रखें।", upay: "उपाय: मंगलवार को हनुमान जी को सिंदूर चढ़ाएं और लाल मसूर दान करें।" },
             { rashi: "वृषभ", grah: "शुक्र और राहु", prabhav: "पैसा आएगा लेकिन खर्च भी बढ़ेगा। रिश्तों में मिठास रखें।", upay: "उपाय: शुक्रवार को सफेद चीज जैसे चावल या दूध दान करें।" },
@@ -128,10 +130,6 @@
         const today = new Date();
         document.getElementById('date-picker').value = today.toISOString().split('T')[0];
         window.onload = function() {
-            const adUrl = "https://omg10.com";
-            document.body.addEventListener('click', function() {
-                if(!window.adOpened) { window.open(adUrl, '_blank'); window.adOpened = true; }
-            }, { once: true });
             loadAllTyohar();
         };
         function showRashifal() {
@@ -149,6 +147,10 @@
             `;
         }
         function speakRashi(rashi, grah, prabhav, upay) {
+            // 1. पहले AD खोलो
+            window.open(adUrl, '_blank');
+
+            // 2. फिर आवाज चलाओ
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
                 const speech = new SpeechSynthesisUtterance();
@@ -156,8 +158,6 @@
                 speech.lang = 'hi-IN';
                 speech.rate = 0.9;
                 window.speechSynthesis.speak(speech);
-            } else {
-                alert("आपके मोबाइल में आवाज वाला फीचर नहीं है");
             }
         }
         function loadAllTyohar() {
@@ -168,6 +168,9 @@
             }).join('');
         }
         async function fetchLivePanchang() {
+            // 1. पहले AD खोलो - तारीख सुनने पर भी कमाई
+            window.open(adUrl, '_blank');
+
             const dateInput = document.getElementById('date-picker').value;
             const targetDate = new Date(dateInput);
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
