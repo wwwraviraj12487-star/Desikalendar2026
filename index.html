@@ -61,7 +61,8 @@
      .tyohar-date { color: #ff5500; font-weight: bold; }
      .search-box { margin-top: 15px; background: #f9f9f9; padding: 15px; border-radius: 10px; border: 1px solid #ddd; }
         input[type="date"] { padding: 10px; font-size: 1rem; border-radius: 5px; border: 1px solid #ccc; width: 80%; margin-bottom: 10px; }
-        button { padding: 10px 20px; background-color: #ff5500; color: white; border: none; border-radius: 5px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+        button { padding: 10px 20px; background-color: #ff5500; color: white; border: none; border-radius: 5px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 10px; }
+     .speak-btn { background: #e91e63; width: 100%; }
     </style>
 </head>
 <body>
@@ -77,7 +78,7 @@
             <div id="hindi-saal"></div>
         </div>
         <div class="rashifal-card">
-            <div class="card-title">♈ ग्रह गोचर + उपाय राशिफल 🔊</div>
+            <div class="card-title">♈ ग्रह गोचर + उपाय राशिफल</div>
             <select class="rashi-select" id="rashi-select" onchange="showRashifal()">
                 <option value="">-- अपनी राशि चुनें --</option>
                 <option value="0">मेष</option><option value="1">वृषभ</option><option value="2">मिथुन</option>
@@ -143,17 +144,20 @@
             document.getElementById('rashifal-output').innerHTML = `
                 <b>ग्रह प्रभाव:</b> <span class="grah">${data.grah}</span><br><br>
                 <b>फल:</b> ${data.prabhav}<br><br>
-                <b>उपाय:</b> <span class="upay">${data.upay}</span>
+                <b>उपाय:</b> <span class="upay">${data.upay}</span><br>
+                <button class="speak-btn" onclick="speakRashi('${data.rashi}', '${data.grah}', '${data.prabhav}', '${data.upay}')">🔊 राशिफल सुनें</button>
             `;
-
-            // नया कोड - राशिफल बोलने के लिए
+        }
+        function speakRashi(rashi, grah, prabhav, upay) {
             if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel(); // पहले वाला बंद
+                window.speechSynthesis.cancel();
                 const speech = new SpeechSynthesisUtterance();
-                speech.text = `${data.rashi} राशि। ग्रह प्रभाव ${data.grah}। फल: ${data.prabhav}। उपाय: ${data.upay}`;
+                speech.text = `${rashi} राशि। ग्रह प्रभाव ${grah}। फल: ${prabhav}। उपाय: ${upay}`;
                 speech.lang = 'hi-IN';
-                speech.rate = 0.9; // थोड़ा धीरे
+                speech.rate = 0.9;
                 window.speechSynthesis.speak(speech);
+            } else {
+                alert("आपके मोबाइल में आवाज वाला फीचर नहीं है");
             }
         }
         function loadAllTyohar() {
