@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>100% सटीक बोलने वाला हिंदू कैलेंडर</title>
+    <title>नित्यानंद हिंदू कैलेंडर 2026 - पंचांग + राशिफल + त्योहार</title>
     <style>
         body {
             margin: 0;
@@ -12,25 +12,19 @@
             font-family: 'Arial', sans-serif;
             text-align: center;
             color: #333;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             padding: 10px;
         }
-
-        .calendar-box {
+      .calendar-box {
             background: white;
             padding: 25px;
             border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            max-width: 450px;
+            max-width: 500px;
             width: 100%;
             border: 4px solid #ff9933;
-            position: relative;
+            margin: 20px auto;
         }
-
-        .bihar-board {
+      .bihar-board {
             background: linear-gradient(90deg, #ff9933, #fff, #138808);
             padding: 6px 15px;
             border-radius: 50px;
@@ -42,193 +36,153 @@
             justify-content: center;
             gap: 10px;
             margin-bottom: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-            border: 1px solid rgba(0,0,0,0.1);
         }
-
-        h1 {
-            color: #ff5500;
-            font-size: 1.8rem;
-            margin-bottom: 5px;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
-        }
-
-        .sub-title {
-            font-size: 1rem;
-            color: #666;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-
-        .date-display {
-            font-size: 1.2rem;
-            background: #fff5e6;
-            padding: 10px;
-            border-radius: 10px;
-            border: 1px dashed #ff9933;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-
-        .panchang-card {
-            background: linear-gradient(to bottom, #fffa00, #ffcc00);
+        h1 { color: #ff5500; font-size: 1.8rem; margin-bottom: 5px; }
+      .sub-title { font-size: 1rem; color: #666; margin-bottom: 20px; font-weight: bold; }
+      .date-display { font-size: 1.2rem; background: #fff5e6; padding: 10px; border-radius: 10px; border: 1px dashed #ff9933; margin-bottom: 20px; font-weight: bold; }
+      .panchang-card,.rashifal-card,.tyohar-card {
             padding: 20px;
             border-radius: 15px;
-            margin-bottom: 25px;
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: left;
         }
-
-        .tithi-title {
-            font-size: 1.6rem;
-            font-weight: bold;
-            color: #b33c00;
-            margin: 5px 0;
-        }
-
-        .tithi-number {
-            font-size: 1.4rem;
-            font-weight: bold;
-            color: #cc0000;
-            background: rgba(255,255,255,0.6);
-            padding: 5px 15px;
-            border-radius: 20px;
-            display: inline-block;
-            margin: 10px 0;
-            border: 1px solid rgba(0,0,0,0.1);
-        }
-
-        .saal-title {
-            font-size: 1.1rem;
-            color: #444;
-            font-weight: bold;
-            margin-top: 10px;
-        }
-
-        .search-box {
-            margin-top: 15px;
-            background: #f9f9f9;
-            padding: 15px;
-            border-radius: 10px;
-            border: 1px solid #ddd;
-        }
-
-        input[type="date"] {
-            padding: 10px;
-            font-size: 1rem;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-            width: 80%;
-            margin-bottom: 10px;
-            outline: none;
-        }
-
-        button {
-            padding: 10px 20px;
-            background-color: #ff5500;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
+      .panchang-card { background: linear-gradient(to bottom, #fffa00, #ffcc00); }
+      .rashifal-card { background: linear-gradient(to bottom, #ffe0f0, #ffcce6); border-left: 5px solid #e91e63; }
+      .tyohar-card { background: linear-gradient(to bottom, #e0f7fa, #b2ebf2); border-left: 5px solid #00bcd4; max-height: 400px; overflow-y: auto; }
+      .card-title { font-size: 1.3rem; font-weight: bold; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+      .tithi-title { font-size: 1.4rem; font-weight: bold; color: #b33c00; }
+      .tithi-number { font-size: 1.2rem; font-weight: bold; color: #cc0000; background: rgba(255,255,255,0.6); padding: 5px 15px; border-radius: 20px; display: inline-block; margin: 10px 0; }
+      .rashi-select { width: 100%; padding: 10px; font-size: 1rem; border-radius: 8px; border: 2px solid #e91e63; margin-bottom: 10px; font-weight: bold; }
+      .rashifal-text { font-size: 1rem; line-height: 1.7; color: #333; }
+      .grah { color: #d50000; font-weight: bold; }
+      .upay { color: #006400; font-weight: bold; }
+      .tyohar-item { padding: 8px; border-bottom: 1px dashed #ccc; }
+      .tyohar-date { color: #ff5500; font-weight: bold; }
+      .search-box { margin-top: 15px; background: #f9f9f9; padding: 15px; border-radius: 10px; border: 1px solid #ddd; }
+        input[type="date"] { padding: 10px; font-size: 1rem; border-radius: 5px; border: 1px solid #ccc; width: 80%; margin-bottom: 10px; }
+        button { padding: 10px 20px; background-color: #ff5500; color: white; border: none; border-radius: 5px; font-size: 1rem; font-weight: bold; cursor: pointer; }
     </style>
 </head>
 <body>
-
     <div class="calendar-box">
-        <div class="bihar-board">
-            <span>🇮🇳</span>
-            <span>MADE IN BIHAR 🦁</span>
-            <span>🇮🇳</span>
-        </div>
-
+        <div class="bihar-board"><span>🇮🇳</span><span>MADE IN BIHAR 🦁</span><span>🇮🇳</span></div>
         <h1>नित्यानंद हिंदू कैलेंडर 🗓️</h1>
-        <div class="sub-title">सटीक लाइव पंचांग (बोलने वाले फीचर के साथ)</div>
-        
+        <div class="sub-title">पंचांग + ग्रह उपाय राशिफल + 2026 के सभी त्योहार</div>
         <div class="date-display" id="english-date"></div>
-
         <div class="panchang-card">
-            <div style="font-size: 0.9rem; color: #555; font-weight: bold;">आज की मुख्य तिथि:</div>
+            <div class="card-title">🪔 आज का पंचांग</div>
             <div class="tithi-title" id="hindi-tithi">पंचांग लोड हो रहा है...</div>
-            <div class="tithi-number" id="tithi-num-display">कृपया रुकें...</div>
-            <div class="saal-title" id="hindi-saal">विक्रम संवत गणना जारी...</div>
+            <div class="tithi-number" id="tithi-num-display"></div>
+            <div id="hindi-saal"></div>
         </div>
-
+        <div class="rashifal-card">
+            <div class="card-title">♈ ग्रह गोचर + उपाय राशिफल</div>
+            <select class="rashi-select" id="rashi-select" onchange="showRashifal()">
+                <option value="">-- अपनी राशि चुनें --</option>
+                <option value="0">मेष</option><option value="1">वृषभ</option><option value="2">मिथुन</option>
+                <option value="3">कर्क</option><option value="4">सिंह</option><option value="5">कन्या</option>
+                <option value="6">तुला</option><option value="7">वृश्चिक</option><option value="8">धनु</option>
+                <option value="9">मकर</option><option value="10">कुंभ</option><option value="11">मीन</option>
+            </select>
+            <div class="rashifal-text" id="rashifal-output">राशि चुनें और जानें कौन सा ग्रह प्रभाव दे रहा है</div>
+        </div>
+        <div class="tyohar-card">
+            <div class="card-title">🎉 2026 के सभी प्रमुख त्योहार</div>
+            <div id="tyohar-list">त्योहार लोड हो रहे हैं...</div>
+        </div>
         <div class="search-box">
             <p>🔍 किसी अन्य तारीख का पंचांग देखें:</p>
             <input type="date" id="date-picker">
             <br>
-            <button onclick="fetchLivePanchang()">पंचांग देखें और सुनें</button>
+            <button onclick="fetchLivePanchang()">पंचांग देखें और सुनें 🔊</button>
         </div>
     </div>
-
     <script>
+        const rashifalData = [
+            { rashi: "मेष", grah: "मंगल और शनि", prabhav: "काम में मेहनत ज्यादा, लेकिन सफलता मिलेगी। गुस्से पर काबू रखें।", upay: "उपाय: मंगलवार को हनुमान जी को सिंदूर चढ़ाएं और लाल मसूर दान करें।" },
+            { rashi: "वृषभ", grah: "शुक्र और राहु", prabhav: "पैसा आएगा लेकिन खर्च भी बढ़ेगा। रिश्तों में मिठास रखें।", upay: "उपाय: शुक्रवार को सफेद चीज जैसे चावल या दूध दान करें।" },
+            { rashi: "मिथुन", grah: "बुध और गुरु", prabhav: "बुद्धि तेज रहेगी। पढ़ाई और व्यापार में लाभ।", upay: "उपाय: बुधवार को हरे मूंग का दान और गाय को हरा चारा खिलाएं।" },
+            { rashi: "कर्क", grah: "चंद्र और केतु", prabhav: "मन बेचैन रहेगा। भावनाओं में बहकर फैसला न लें।", upay: "उपाय: सोमवार को शिव जी को दूध चढ़ाएं और सफेद मिठाई दान करें।" },
+            { rashi: "सिंह", grah: "सूर्य और शनि", prabhav: "मान-सम्मान बढ़ेगा। सरकारी काम बनेंगे। सेहत का ध्यान रखें।", upay: "उपाय: रविवार को सूर्य को जल दें और गेहूं दान करें।" },
+            { rashi: "कन्या", grah: "बुध और मंगल", prabhav: "काम में तेजी आएगी। विरोधी शांत रहेंगे।", upay: "उपाय: गणेश जी को दूर्वा चढ़ाएं और हरी चीजें दान करें।" },
+            { rashi: "तुला", grah: "शुक्र और शनि", prabhav: "पार्टनरशिप में फायदा। घर में शांति रहेगी।", upay: "उपाय: शनिवार को काले तिल और तेल का दान करें।" },
+            { rashi: "वृश्चिक", grah: "मंगल और गुरु", prabhav: "जमीन-जायदाद का लाभ। कर्ज से मुक्ति मिलेगी।", upay: "उपाय: मंगलवार को बजरंग बाण का पाठ करें।" },
+            { rashi: "धनु", grah: "गुरु और राहु", prabhav: "धार्मिक यात्रा होगी। ज्ञान बढ़ेगा।", upay: "उपाय: गुरुवार को पीली चीजें जैसे चना दाल दान करें।" },
+            { rashi: "मकर", grah: "शनि और सूर्य", prabhav: "मेहनत का फल देर से मिलेगा। धैर्य रखें।", upay: "उपाय: शनिवार को पीपल के पेड़ पर तेल चढ़ाएं।" },
+            { rashi: "कुंभ", grah: "शनि और बुध", prabhav: "नए आइडिया आएंगे। दोस्तों से मदद मिलेगी।", upay: "उपाय: शनिवार को काली उड़द दान करें।" },
+            { rashi: "मीन", grah: "गुरु और चंद्र", prabhav: "आध्यात्मिक उन्नति। परिवार का सुख मिलेगा।", upay: "उपाय: गुरुवार को केले के पेड़ की पूजा करें।" }
+        ];
+        const tyoharList = [
+            { date: "2026-01-14", name: "मकर संक्रांति" }, { date: "2026-01-26", name: "गणतंत्र दिवस" },
+            { date: "2026-02-15", name: "बसंत पंचमी" }, { date: "2026-02-16", name: "महाशिवरात्रि" },
+            { date: "2026-03-17", name: "होलिका दहन" }, { date: "2026-03-18", name: "होली" },
+            { date: "2026-03-22", name: "राम नवमी" }, { date: "2026-04-01", name: "हनुमान जयंती" },
+            { date: "2026-08-16", name: "श्री कृष्ण जन्माष्टमी" }, { date: "2026-09-18", name: "गणेश चतुर्थी" },
+            { date: "2026-10-13", name: "नवरात्रि प्रारंभ" }, { date: "2026-10-22", name: "दशहरा" },
+            { date: "2026-11-01", name: "दिवाली" }, { date: "2026-11-02", name: "गोवर्धन पूजा" },
+            { date: "2026-11-03", name: "भाई दूज" }, { date: "2026-11-11", name: "देव दीपावली" },
+            { date: "2026-12-25", name: "क्रिसमस" }
+        ].sort((a,b) => new Date(a.date) - new Date(b.date));
         const today = new Date();
-        const yyyy = today.getFullYear();
-        const mm = String(today.getMonth() + 1).padStart(2, '0');
-        const dd = String(today.getDate()).padStart(2, '0');
-        document.getElementById('date-picker').value = `${yyyy}-${mm}-${dd}`;
-
-        // पेज लोड होते ही सबसे पहले मोनेटैग का विज्ञापन दिखाना (बिना किसी लोचे के डायरेक्ट)
+        document.getElementById('date-picker').value = today.toISOString().split('T')[0];
         window.onload = function() {
-            // आपका मोनेटैग डायरेक्ट विज्ञापन लिंक
             const adUrl = "https://omg10.com";
-            
-            // यूजर जैसे ही स्क्रीन पर कहीं भी पहला टच या क्लिक करेगा, विज्ञापन लोड होगा और आपको पैसे मिलेंगे
             document.body.addEventListener('click', function() {
-                if(!window.adOpened) {
-                    window.open(adUrl, '_blank');
-                    window.adOpened = true; // ताकि विज्ञापन सिर्फ एक बार खुले और यूजर परेशान न हो
-                }
+                if(!window.adOpened) { window.open(adUrl, '_blank'); window.adOpened = true; }
             }, { once: true });
+            loadAllTyohar();
         };
-
+        function showRashifal() {
+            const rashiIndex = document.getElementById('rashi-select').value;
+            if(rashiIndex === "") {
+                document.getElementById('rashifal-output').innerText = "राशि चुनें और जानें कौन सा ग्रह प्रभाव दे रहा है";
+                return;
+            }
+            const data = rashifalData[rashiIndex];
+            document.getElementById('rashifal-output').innerHTML = `
+                <b>ग्रह प्रभाव:</b> <span class="grah">${data.grah}</span><br><br>
+                <b>फल:</b> ${data.prabhav}<br><br>
+                <b>उपाय:</b> <span class="upay">${data.upay}</span>
+            `;
+        }
+        function loadAllTyohar() {
+            const listDiv = document.getElementById('tyohar-list');
+            listDiv.innerHTML = tyoharList.map(t => {
+                const d = new Date(t.date);
+                return `<div class="tyohar-item"><span class="tyohar-date">${d.toLocaleDateString('hi-IN', {day: 'numeric', month: 'long', year: 'numeric'})}</span> - <b>${t.name}</b></div>`;
+            }).join('');
+        }
         async function fetchLivePanchang() {
             const dateInput = document.getElementById('date-picker').value;
             const targetDate = new Date(dateInput);
-            
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('english-date').innerText = `अंग्रेजी तारीख: ${targetDate.toLocaleDateString('hi-IN', options)}`;
-
+            document.getElementById('english-date').innerText = `तारीख: ${targetDate.toLocaleDateString('hi-IN', options)}`;
             let textToSpeak = "";
-
-            const base = new Date(2026, 6, 25); 
+            const base = new Date(2026, 6, 25);
             const diffDays = Math.floor((targetDate - base) / (1000 * 60 * 60 * 24));
-            
             let currentTithiNum = (11 + diffDays) % 30;
             if (currentTithiNum <= 0) currentTithiNum += 30;
-
-            let monthName = "आषाढ़";
-            if (targetDate.getMonth() === 6 && targetDate.getDate() >= 26) monthName = "श्रावण";
-            if (targetDate.getMonth() === 7) monthName = "श्रावण";
-
+            let monthName = ["चैत्र","वैशाख","ज्येष्ठ","आषाढ़","श्रावण","भाद्रपद","अश्विन","कार्तिक","मार्गशीर्ष","पौष","माघ","फाल्गुन"][targetDate.getMonth()];
             if (currentTithiNum <= 15) {
-                let tithiLabel = currentTithiNum === 15 ? "पूर्णिमा" : "एकादशी";
-                document.getElementById('hindi-tithi').innerText = `${monthName} सुदी (शुक्ल पक्ष) - ${tithiLabel}`;
-                document.getElementById('tithi-num-display').innerText = `आज है: सुदी ${String(currentTithiNum).padStart(2, '0')}`;
-                textToSpeak = `आज ${monthName} sudi शुक्ल पक्ष की तिथि नंबर ${currentTithiNum} है।`;
+                document.getElementById('hindi-tithi').innerText = `${monthName} सुदी (शुक्ल पक्ष)`;
+                document.getElementById('tithi-num-display').innerText = `तिथि: सुदी ${currentTithiNum}`;
+                textToSpeak = `आज ${monthName} sudi शुक्ल पक्ष की तिथि ${currentTithiNum} है।`;
             } else {
-                let tithiLabel = currentTithiNum === 30 ? "अमावस्या" : "तिथि";
-                document.getElementById('hindi-tithi').innerText = `${monthName} बदी (कृष्ण पक्ष) - ${tithiLabel}`;
-                document.getElementById('tithi-num-display').innerText = `आज है: बदी ${String(currentTithiNum - 15).padStart(2, '0')}`;
-                textToSpeak = `आज ${monthName} badi कृष्ण पक्ष की तिथि नंबर ${currentTithiNum - 15} है।`;
+                document.getElementById('hindi-tithi').innerText = `${monthName} बदी (कृष्ण पक्ष)`;
+                document.getElementById('tithi-num-display').innerText = `तिथि: बदी ${currentTithiNum - 15}`;
+                textToSpeak = `आज ${monthName} badi कृष्ण पक्ष की तिथि ${currentTithiNum - 15} है।`;
             }
             document.getElementById('hindi-saal').innerText = `विक्रम संवत: 2083`;
-
             if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel(); 
+                window.speechSynthesis.cancel();
                 const speech = new SpeechSynthesisUtterance();
                 speech.text = textToSpeak;
-                speech.lang = 'hi-IN'; 
-                speech.rate = 0.95; 
+                speech.lang = 'hi-IN';
                 window.speechSynthesis.speak(speech);
             }
         }
-
         fetchLivePanchang();
     </script>
-
 </body>
 </html>
