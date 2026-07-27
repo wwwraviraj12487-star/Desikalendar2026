@@ -1,23 +1,26 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vyapar Bandhu - पंचांग</title>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7283668314058198"
-     crossorigin="anonymous"></script>
+<title>Vyapar Bandhu - आज का पंचांग</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7283668314058198" crossorigin="anonymous"></script>
 <style>
 body { font-family: Arial; background: #f5f5f5; margin: 0; padding: 0; font-size: 13px; }
 .header { background: linear-gradient(90deg, #FF9933, #fff, #138808); padding: 8px; text-align: center; border-bottom: 3px solid #000080; }
 .header h1 { margin: 0; font-size: 18px; color: #000080; font-weight: bold; }
 .container { padding: 8px; background: #fff; margin: 5px; border-radius: 5px; }
 h3 { color: #ff6600; margin: 8px 0; font-size: 15px; }
+.today-box { background: #fff9c4; padding: 12px; border-radius: 5px; border: 2px solid #ff9800; margin-bottom: 10px; text-align: center; }
+.today-box b { font-size: 15px; color: #d32f2f; }
+select, button { width: 100%; padding: 8px; margin: 4px 0; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
+.rashi-box { background: #fce4ec; padding: 10px; border-radius: 5px; margin: 10px 0; }
 .festival-list { background: #e0f7fa; padding: 10px; border-radius: 5px; margin-top: 10px; }
 .festival-list div { padding: 10px 0; border-bottom: 1px dashed #ccc; line-height: 1.6; }
 .eng-date { color: #d32f2f; font-weight: bold; font-size: 14px; }
 .hindi-date { color: #2e7d32; font-weight: bold; font-size: 12px; }
-.btn-speak { background: #138808; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; font-size: 12px; cursor: pointer; margin-top: 5px; }
-.ad-box { margin: 15px 0; text-align: center; min-height: 100px; }
+.btn-speak { background: #138808; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; cursor: pointer; margin-top: 5px; }
 </style>
 </head>
 <body>
@@ -29,71 +32,86 @@ h3 { color: #ff6600; margin: 8px 0; font-size: 15px; }
 
 <div class="container">
 
-<h3>📅 2026 के प्रमुख हिंदू त्योहार</h3>
-<div class="festival-list" id="festivalList">
-  
-  <div data-text="26 मार्च 2026, राम नवमी, चैत्र शुक्ल नवमी, विक्रम संवत 2083">
-    <span class="eng-date">26 मार्च 2026</span> - राम नवमी <br>
-    <span class="hindi-date">चैत्र शुक्ल नवमी, विक्रम संवत 2083</span> <br>
-    <button class="btn-speak" onclick="speak(this)">🔊 सुनें</button>
-  </div>
-
-  <div data-text="3 अप्रैल 2026, हनुमान जयंती, चैत्र पूर्णिमा, विक्रम संवत 2083">
-    <span class="eng-date">3 अप्रैल 2026</span> - हनुमान जयंती <br>
-    <span class="hindi-date">चैत्र पूर्णिमा, विक्रम संवत 2083</span> <br>
-    <button class="btn-speak" onclick="speak(this)">🔊 सुनें</button>
-  </div>
-
-  <div data-text="16 अगस्त 2026, श्री कृष्ण जन्माष्टमी, भाद्रपद कृष्ण अष्टमी, विक्रम संवत 2083">
-    <span class="eng-date">16 अगस्त 2026</span> - श्री कृष्ण जन्माष्टमी <br>
-    <span class="hindi-date">भाद्रपद कृष्ण अष्टमी, विक्रम संवत 2083</span> <br>
-    <button class="btn-speak" onclick="speak(this)">🔊 सुनें</button>
-  </div>
-
-  <div data-text="16 सितंबर 2026, गणेश चतुर्थी, भाद्रपद शुक्ल चतुर्थी, विक्रम संवत 2083">
-    <span class="eng-date">16 सितंबर 2026</span> - गणेश चतुर्थी <br>
-    <span class="hindi-date">भाद्रपद शुक्ल चतुर्थी, विक्रम संवत 2083</span> <br>
-    <button class="btn-speak" onclick="speak(this)">🔊 सुनें</button>
-  </div>
-
-  <div data-text="24 अक्टूबर 2026, दशहरा, आश्विन शुक्ल दशमी, विक्रम संवत 2083">
-    <span class="eng-date">24 अक्टूबर 2026</span> - दशहरा <br>
-    <span class="hindi-date">आश्विन शुक्ल दशमी, विक्रम संवत 2083</span> <br>
-    <button class="btn-speak" onclick="speak(this)">🔊 सुनें</button>
-  </div>
-
-  <div data-text="8 नवंबर 2026, दिवाली, कार्तिक कृष्ण अमावस्या, विक्रम संवत 2083">
-    <span class="eng-date">8 नवंबर 2026</span> - दिवाली <br>
-    <span class="hindi-date">कार्तिक कृष्ण अमावस्या, विक्रम संवत 2083</span> <br>
-    <button class="btn-speak" onclick="speak(this)">🔊 सुनें</button>
-  </div>
-
-  <div data-text="10 नवंबर 2026, भाई दूज, कार्तिक शुक्ल द्वितीया, विक्रम संवत 2083">
-    <span class="eng-date">10 नवंबर 2026</span> - भाई दूज <br>
-    <span class="hindi-date">कार्तिक शुक्ल द्वितीया, विक्रम संवत 2083</span> <br>
-    <button class="btn-speak" onclick="speak(this)">🔊 सुनें</button>
-  </div>
-
+<div class="today-box">
+  <b>📅 आज का दिन: 27 जुलाई 2026</b> <br>
+  <span id="aajTithi" class="hindi-date">श्रावण कृष्ण तृतीया - छोटी सुदी 3, शक संवत 1433</span> <br>
+  <button class="btn-speak" onclick="speakAaj()">🔊 आज की तिथि सुनें</button>
 </div>
 
-<!-- AD -->
-<div class="ad-box">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7283668314058198" data-ad-slot="2128848157"></ins>
+<h3>♈ ग्रह गोचर + उपाय राशिफल</h3>
+<select id="rashiSelect" onchange="showRashi()">
+  <option value="mesh">मेष</option><option value="vrish">वृष</option><option value="mithun">मिथुन</option>
+  <option value="kark">कर्क</option><option value="singh">सिंह</option><option value="kanya">कन्या</option>
+  <option value="tula" selected>तुला</option><option value="vrishchik">वृश्चिक</option><option value="dhanu">धनु</option>
+  <option value="makar">मकर</option><option value="kumbh">कुंभ</option><option value="meen">मीन</option>
+</select>
+
+<div class="rashi-box" id="rashiResult">
+  <b>ग्रह प्रभाव:</b> शुक्र और शनि<br>
+  <b>फल:</b> पार्टनरशिप में फायदा। घर में शांति रहेगी।<br>
+  <b>उपाय:</b> शनिवार को काले तिल और तेल का दान करें।
+</div>
+<button class="btn-speak" onclick="speakRashi()">🔊 राशिफल सुनें</button>
+
+<h3>📅 2026 के प्रमुख हिंदू त्योहार - शक संवत 1433</h3>
+<div class="festival-list">
+
+  <div data-text="8 नवंबर 2026, दिवाली, कार्तिक कृष्ण अमावस्या, तिथि 30, शक संवत 1433">
+    <span class="eng-date">8 नवंबर 2026</span> - दिवाली <br>
+    <span class="hindi-date">कार्तिक कृष्ण अमावस्या - छोटी सुदी 30, शक संवत 1433</span> <br>
+    <button class="btn-speak" onclick="speak(this)">🔊 सुनें</button>
+  </div>
+
+  <div data-text="24 अक्टूबर 2026, दशहरा, आश्विन शुक्ल दशमी, तिथि 10, शक संवत 1433">
+    <span class="eng-date">24 अक्टूबर 2026</span> - दशहरा <br>
+    <span class="hindi-date">आश्विन शुक्ल दशमी - बड़ी सुदी 10, शक संवत 1433</span> <br>
+    <button class="btn-speak" onclick="speak(this)">🔊 सुनें</button>
+  </div>
+
 </div>
 
 </div>
 
 <script>
-window.onload = function() {
-    (adsbygoogle = window.adsbygoogle || []).push({});
+window.onload = function() { (adsbygoogle = window.adsbygoogle || []).push({}); }
+
+const rashiData = {
+  tula: { prabhav: "शुक्र और शनि", fal: "पार्टनरशिप में फायदा। घर में शांति रहेगी।", upay: "शनिवार को काले तिल और तेल का दान करें।" },
+  mesh: { prabhav: "मंगल", fal: "नया काम शुरू होगा। ऊर्जा बनी रहेगी।", upay: "मंगलवार को हनुमान जी को सिंदूर चढ़ाएं।" }
 }
 
-// बोलने वाला फीचर
+function showRashi(){
+  let r = document.getElementById('rashiSelect').value;
+  let d = rashiData[r];
+  if(d){
+    document.getElementById('rashiResult').innerHTML =
+    `<b>ग्रह प्रभाव:</b> ${d.prabhav}<br>
+     <b>फल:</b> ${d.fal}<br>
+     <b>उपाय:</b> ${d.upay}`;
+  }
+}
+
 function speak(btn){
     let text = btn.parentElement.getAttribute('data-text');
     let utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'hi-IN'; // हिंदी आवाज
-    utterance.rate = 0.9; // थोड़ा धीरे
+    utterance.lang = 'hi-IN';
+    utterance.rate = 0.9;
+    window.speechSynthesis.speak(utterance);
+}
+
+function speakRashi(){
+    let text = document.getElementById('rashiResult').innerText;
+    let utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'hi-IN';
+    utterance.rate = 0.9;
+    window.speechSynthesis.speak(utterance);
+}
+
+function speakAaj(){
+    let text = document.getElementById('aajTithi').innerText + " 27 जुलाई 2026";
+    let utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'hi-IN';
+    utterance.rate = 0.9;
     window.speechSynthesis.speak(utterance);
 }
 </script>
